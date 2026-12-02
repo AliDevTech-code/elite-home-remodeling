@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://elite-home-remodeling.vercel.app/sitemap.xml
