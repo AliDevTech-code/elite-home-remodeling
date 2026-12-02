@@ -212,13 +212,5 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 </script>
-<script>
-AOS.init({duration:750,once:true,offset:70});
-const menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('navlinks');menuBtn.addEventListener('click',()=>{nav.classList.toggle('show');menuBtn.innerHTML=nav.classList.contains('show')?'<i class="fa-solid fa-xmark"></i>':'<i class="fa-solid fa-bars"></i>'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('show');menuBtn.innerHTML='<i class="fa-solid fa-bars"></i>'}));
-document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.galleryItem').forEach(item=>item.style.display=btn.dataset.filter==='all'||item.dataset.category===btn.dataset.filter?'block':'none')}));
-document.querySelectorAll('.faqQ').forEach(q=>q.addEventListener('click',()=>q.parentElement.classList.toggle('open')));
-const counters=document.querySelectorAll('[data-count]');const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){const el=entry.target,target=+el.dataset.count;let start=0;const step=Math.max(1,Math.ceil(target/45));const timer=setInterval(()=>{start=Math.min(target,start+step);el.textContent=start+'+';if(start>=target)clearInterval(timer)},25);observer.unobserve(el)}}),{threshold:.5});counters.forEach(c=>observer.observe(c));
-document.getElementById('year').textContent=new Date().getFullYear();\nconst compareRange=document.getElementById('compareRange'),afterLayer=document.getElementById('afterLayer');compareRange.addEventListener('input',()=>afterLayer.style.clipPath='inset(0 0 0 '+compareRange.value+'%)');
-document.getElementById('quoteForm').addEventListener('submit',e=>{e.preventDefault();if(!e.currentTarget.reportValidity())return;document.getElementById('formMsg').textContent='Thanks! Your details passed the form validation. Connect a verified business email or CRM endpoint to receive real quote requests.';e.currentTarget.reset()});
-</script>
+
 </body></html>
